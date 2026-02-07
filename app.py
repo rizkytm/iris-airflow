@@ -1,10 +1,17 @@
 import streamlit as st
 import joblib
 import pandas as pd
+import os
 
 # Load the model
-MODEL_PATH = "/app/models/iris_logistic_model.pkl"
-model = joblib.load(MODEL_PATH)
+MODEL_PATH = os.path.join(os.path.dirname(__file__), "models", "iris_logistic_model.pkl")
+
+try:
+    model = joblib.load(MODEL_PATH)
+except Exception as e:
+    st.error(f"Error loading model: {e}")
+    st.error(f"Make sure the Airflow DAG has run successfully and created the model at {MODEL_PATH}")
+    st.stop()
 class_names = ['Setosa', 'Versicolor', 'Virginica']
 
 # Streamlit UI
